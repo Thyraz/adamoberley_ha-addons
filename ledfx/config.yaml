@@ -10,7 +10,7 @@
 # localhost), the engine binds the LAN so direct access works too, and the
 # packaging is de-branded.
 name: LedFX
-version: "1.7.4"
+version: "1.8.0"
 image: "ghcr.io/adamoberley/{arch}-addon-ledfx"
 slug: ledfx
 description: >-
@@ -48,21 +48,25 @@ host_network: true
 audio: true
 host_dbus: true
 
-# Auto-configure the Home Assistant MQTT integration from the co-located
-# Mosquitto broker - run.sh reads the broker host/credentials the Supervisor
-# injects for this service and seeds them into LedFX, so there's nothing to type.
-# "want" = use the broker if present, still start if it's absent. The Supervisor
-# allows /services/* with just this declaration (no hassio_api needed).
+# Discover the local broker only when mqtt_host is blank.
 services:
   - mqtt:want
 
 options:
   log_level: info
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
   sendspin_delay_ms: 0
 
 schema:
   # ledfx log verbosity. 'debug' is very loud - use it only when troubleshooting.
   log_level: list(debug|info|warning|error)
+  mqtt_host: str?
+  mqtt_port: port
+  mqtt_username: str?
+  mqtt_password: password?
   # Audio delay (ms) applied to the Sendspin input, to line the lights up with
   # your speakers. Set it here instead of in the LedFX UI: the UI's delay control
   # is buggy for Sendspin (it resets the audio source), so the app applies

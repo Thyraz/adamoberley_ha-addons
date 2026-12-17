@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.8.0 — 2026-12-17
+
+Set `mqtt_host`, `mqtt_port` and optional `mqtt_username` and `mqtt_password`
+in the app configuration to use an external broker. Leave the host blank
+to keep using the Supervisor's MQTT service. Restart the app to apply changes.
+
 ## 1.7.4 — 2026-11-28
 
 - **Installs and updates now download a ready-made image** instead of building it on your

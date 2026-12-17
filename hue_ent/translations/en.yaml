@@ -1,4 +1,18 @@
 configuration:
+  mqtt_host:
+    name: MQTT host
+    description: >-
+      Broker hostname or IP address without a URL scheme. Leave blank to use
+      the Supervisor's MQTT service. Restart the app after changing MQTT settings.
+  mqtt_port:
+    name: MQTT port
+    description: Plain MQTT port for a manual host (default 1883). TLS is unsupported.
+  mqtt_username:
+    name: MQTT username
+    description: Optional username for a manual host. Leave blank for anonymous access.
+  mqtt_password:
+    name: MQTT password
+    description: Optional password for the manual MQTT username.
   log_level:
     name: Log level
     description: >-

@@ -7,7 +7,7 @@
 # entertainment commands aimed at one "proxy" bulb per zone, which re-broadcasts
 # to the rest. Requires zigbee2mqtt >= 2.1.1 and color-capable Hue bulbs.
 name: Hue Entertainment
-version: "0.6.3"
+version: "0.7.0"
 image: "ghcr.io/adamoberley/{arch}-addon-hue_ent"
 slug: hue_ent
 description: >-
@@ -34,9 +34,9 @@ panel_title: Hue Entertainment
 # UDP listeners directly on the host address.
 host_network: true
 
-# Auto-discover the co-located Mosquitto broker credentials from the Supervisor.
+# An external broker needs no local MQTT service.
 services:
-  - mqtt:need
+  - mqtt:want
 
 # Used to pause/resume the configured pause_entities (e.g. an Adaptive Lighting
 # switch) around a streaming session via the Core service API.
@@ -44,6 +44,10 @@ homeassistant_api: true
 
 options:
   log_level: info
+  mqtt_host: ""
+  mqtt_port: 1883
+  mqtt_username: ""
+  mqtt_password: ""
   auto_zones: true
   ledfx_url: "http://127.0.0.1:8888"
   ledfx_ddp_target: "127.0.0.1"
@@ -52,6 +56,10 @@ options:
 schema:
   # App log verbosity.
   log_level: list(debug|info|warning|error)
+  mqtt_host: str?
+  mqtt_port: port
+  mqtt_username: str?
+  mqtt_password: password?
   # Build zones automatically: color-capable Philips Hue bulbs are grouped by
   # their Home Assistant area (one zone per room), and each room's Adaptive
   # Lighting switch is picked up as a pause entity. Fine-tune (pixel order,

@@ -12,8 +12,6 @@ COPY requirements.txt /tmp/requirements.txt
 RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm /tmp/requirements.txt
 
 COPY app /opt/hue_ent/app
-COPY run.sh /run.sh
-RUN chmod a+x /run.sh
 
 WORKDIR /opt/hue_ent
-CMD [ "/run.sh" ]
+CMD [ "python3", "-m", "app.main" ]

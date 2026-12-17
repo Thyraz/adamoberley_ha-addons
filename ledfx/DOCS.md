@@ -88,16 +88,21 @@ looks.
 | --- | --- | --- |
 | **Log level** | `info` | `debug` is very chatty — use it only to troubleshoot, then switch back. |
 | **`sendspin_delay_ms`** | `0` | Delay (ms, 0–5000) applied to the Sendspin audio so the lights line up with your speakers. **Set it here, not in the LedFX UI** — the UI's delay control is buggy for Sendspin (it resets the audio source). Restart the app to apply, and tune by eye against the music. |
-
-That's it — everything else is configured inside the LedFX UI and persists in the
-app's `/data`.
+| **`mqtt_host`** | blank | Broker hostname or IP address. Leave blank for Supervisor discovery. |
+| **`mqtt_port`** | `1883` | Plain MQTT port for a manual host. |
+| **`mqtt_username`** | blank | Optional username for a manual host. |
+| **`mqtt_password`** | blank | Optional password for the manual username. |
 
 ## Control it from Home Assistant
 
-This is set up **automatically** — no configuration. On start, the app reads
-your **Mosquitto** broker details from the Supervisor and turns on LedFX's
-built-in **Home Assistant (MQTT)** integration, so LedFX entities appear in HA via
-MQTT discovery with **no credentials to enter**. You get:
+By default, LedFX gets the broker address and credentials from the Supervisor.
+For an external broker, set `mqtt_host` to the hostname or IP address used by
+Home Assistant's MQTT integration. Enter the port and any credentials in the
+app configuration and restart LedFX. A manual host bypasses discovery entirely.
+Leave both login fields blank for anonymous access.
+
+LedFX's **Home Assistant (MQTT)** integration publishes these entities through
+MQTT discovery:
 
 - a **light** per virtual (on/off, plus colour when the effect is *Single Color*,
   and effect selection),
@@ -112,8 +117,9 @@ MQTT discovery with **no credentials to enter**. You get:
 > disable it in **Settings → Integrations** inside LedFX — the app won't
 > re-enable a choice you've made.
 
-If your Mosquitto only exposes the TLS listener (8883), enable the plaintext
-**1883** listener too — LedFX's MQTT integration doesn't do TLS.
+LedFX supports only plain MQTT. It saves the credentials in its integration
+configuration, which the LAN API on port 8888 can expose. Use a dedicated
+MQTT account and restrict access to trusted devices.
 
 ## Accessing the UI
 

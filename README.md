@@ -16,8 +16,8 @@ instead of bolting on a cloud account or a second machine.
 | --- | --- | --- |
 | **[REFRAMED Gallery](frame_gallery/DOCS.md)** | Curated public-domain art on a Samsung **The Frame** TV — switches daily, never repeats, show any piece by link, hide the ones you don't want | `0.8.2` |
 | **[Local Faces](local_faces/DOCS.md)** | On-device **face recognition** from your cameras — a presence sensor per person, and an ignore list for the faces that aren't people | `0.10.1` |
-| **[LedFX](ledfx/DOCS.md)** | Real-time **audio-reactive lighting** for WLED, fed by Music Assistant over Sendspin | `1.7.4` |
-| **[Hue Entertainment](hue_ent/DOCS.md)** | Stream LedFX effects to **Philips Hue Zigbee bulbs** on zigbee2mqtt at 20–25 fps — no Hue Bridge | `0.6.3` |
+| **[LedFX](ledfx/DOCS.md)** | Real-time **audio-reactive lighting** for WLED, fed by Music Assistant over Sendspin | `1.8.0` |
+| **[Hue Entertainment](hue_ent/DOCS.md)** | Stream LedFX effects to **Philips Hue Zigbee bulbs** on zigbee2mqtt at 20–25 fps — no Hue Bridge | `0.7.0` |
 
 ## Install
 
@@ -112,9 +112,9 @@ experience:
 - **Audio with no hardware** — Sendspin from Music Assistant (2.7+); no mic, no
   loopback, no capture card. An optional `sendspin_delay_ms` lines the lights up
   with your speakers.
-- **Zero-config** — no setup wizard: it **auto-scans for WLED** on start, and the
-  **Home Assistant (MQTT)** integration turns on automatically using your
-  Mosquitto broker (no credentials to enter).
+- LedFX **auto-scans for WLED** on start. Its **Home Assistant (MQTT)**
+  integration uses the Supervisor's broker by default. Set `mqtt_host` in
+  the app configuration to use your own broker.
 - **De-branded** — clean name, icon, logo, and sidebar panel.
 - A recent LedFX engine (pinned just past 2.1.9 for the Sendspin watchdog fix and
   now-playing metadata).
@@ -152,6 +152,8 @@ special coordinator firmware.
   zone per room (Adaptive Lighting switch auto-detected too); a **sidebar panel**
   handles the human parts: pixel order with a per-bulb *Blink* identifier, proxy
   choice, brightness, and per-room enable toggles. Edits apply live.
+- Set `mqtt_host` if zigbee2mqtt uses an external broker. Otherwise, Hue
+  Entertainment gets the broker settings from the Supervisor.
 - **HA-native & tidy** — one **Hue Entertainment \<zone\>** switch per zone via MQTT
   discovery. Arming captures each bulb's state and **pauses your Adaptive Lighting**
   for that room; disarming **restores every bulb** to exactly where it was. Auto-arms

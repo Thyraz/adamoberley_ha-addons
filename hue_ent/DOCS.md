@@ -14,6 +14,25 @@ Bulbs interpolate between targets, so 20–25 fps looks continuous.
 - Color-capable Philips Hue bulbs on recent firmware, paired to zigbee2mqtt.
 - The LedFX app (or any DDP sender) running on the same host network.
 
+## MQTT broker
+
+Use the same broker as zigbee2mqtt and Home Assistant. By default, the app
+gets the broker address and credentials from the Supervisor. To use an external
+broker, enter its hostname or IP address in the app configuration and restart
+the app. This example uses a broker on the local network.
+
+```yaml
+mqtt_host: mqtt.lan
+mqtt_port: 1883
+mqtt_username: hue_bridge
+mqtt_password: "replace with your password"
+```
+
+Leave both login fields blank for anonymous access. A manual host bypasses
+discovery entirely. Clear `mqtt_host` to use the Supervisor again, which also
+ignores the manual port and credentials. Only plain MQTT is supported, so
+use a trusted network.
+
 ## Zones — automatic
 
 Zones build themselves: on start the app groups your **color-capable Philips

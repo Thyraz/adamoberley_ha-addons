@@ -1,5 +1,18 @@
 # Changelog
 
+## LedFX 1.8.0 — 2026-12-17
+
+Set `mqtt_host`, `mqtt_port` and optional `mqtt_username` and `mqtt_password`
+in the app configuration to use an external broker. Leave the host blank
+to keep using the Supervisor's MQTT service. Restart the app to apply changes.
+
+## Hue Entertainment 0.7.0 — 2026-12-17
+
+Set `mqtt_host`, `mqtt_port` and optional `mqtt_username` and `mqtt_password`
+in the app configuration to use an external broker. Leave the host blank
+to keep using the Supervisor's MQTT service. Restart the app to apply changes.
+A local MQTT broker app is now optional.
+
 ## REFRAMED Gallery 0.8.2 — 2026-11-28
 
 **Ships as a prebuilt image**: installs and updates download a ready-made image

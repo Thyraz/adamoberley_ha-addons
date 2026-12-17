@@ -59,6 +59,35 @@ def load_options() -> dict:
         return json.load(handle)
 
 
+def mqtt_broker(options: dict) -> tuple[str, int, str | None, str | None]:
+    """Choose one complete set of broker settings, never mixing credentials."""
+    host = (options.get("mqtt_host") or "").strip()
+    if host:
+        return (
+            host, int(options.get("mqtt_port") or 1883),
+            options.get("mqtt_username") or None, options.get("mqtt_password") or None,
+        )
+
+    token = os.environ.get("SUPERVISOR_TOKEN")
+    if not token:  # standalone development outside HAOS
+        return (
+            os.environ.get("MQTT_HOST", "127.0.0.1"), int(os.environ.get("MQTT_PORT", 1883)),
+            os.environ.get("MQTT_USER") or None, os.environ.get("MQTT_PASS") or None,
+        )
+
+    request = urllib.request.Request(
+        "http://supervisor/services/mqtt", headers={"Authorization": f"Bearer {token}"},
+    )
+    with urllib.request.urlopen(request, timeout=10) as response:
+        payload = json.load(response)
+    broker = payload.get("data", payload) or {}
+    if not broker.get("host"):
+        raise ValueError("No MQTT service available. Set mqtt_host or install a broker.")
+    # Keep using the plaintext listener when the Supervisor reports TLS.
+    port = 1883 if broker.get("ssl") else int(broker.get("port") or 1883)
+    return broker["host"], port, broker.get("username") or None, broker.get("password") or None
+
+
 class Zone:
     def __init__(self, cfg: dict):
         self.name: str = cfg["name"]
@@ -796,12 +825,14 @@ class Bridge:
     # -- main loop -----------------------------------------------------------
 
     async def run(self) -> None:
-        host = os.environ.get("MQTT_HOST", "127.0.0.1")
-        port = int(os.environ.get("MQTT_PORT", "1883"))
-        user = os.environ.get("MQTT_USER") or None
-        password = os.environ.get("MQTT_PASS") or None
         will = aiomqtt.Will(AVAILABILITY_TOPIC, "offline", qos=0, retain=True)
         while True:
+            try:
+                host, port, user, password = await asyncio.to_thread(mqtt_broker, self.options)
+            except (OSError, ValueError) as exc:
+                LOG.warning("MQTT lookup failed (%s). Check mqtt_host. Retrying in 5s", exc)
+                await asyncio.sleep(5)
+                continue
             try:
                 async with aiomqtt.Client(
                     host, port, username=user, password=password,

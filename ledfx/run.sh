@@ -13,10 +13,8 @@ mkdir -p "$CONFIG_DIR"
 # Runs once before LedFX starts (so editing config.json here is safe). It:
 #   * defaults scan_on_startup=true (auto-discover WLED) WITHOUT overriding a
 #     value the user later changed in Settings (setdefault),
-#   * seeds the "mqtt_hass" integration pointed at the co-located Mosquitto
-#     broker, with credentials pulled from the Supervisor (services: mqtt:want),
-#     so there's nothing to type. Refreshes the broker connection each boot but
-#     keeps the user's enable/disable choice.
+#   * refreshes the "mqtt_hass" integration from app options or the Supervisor
+#     each boot, keeping the user's enable/disable choice.
 # Needs no hassio_api - the Supervisor allows /services/* with just the
 # mqtt:want declaration. mqtt_hass has no TLS, so we use the plaintext listener.
 python3 - <<'PY' || echo "[ledfx] auto-config skipped (non-fatal)"
@@ -56,11 +54,16 @@ except (TypeError, ValueError):
     delay_ms = 0
 cfg.setdefault("audio", {})["delay_ms"] = delay_ms
 
-# Look up the MQTT broker from the Supervisor.
-host = user = pw = ""
+# A manual host replaces all Supervisor settings, including credentials.
+host = (opts.get("mqtt_host") or "").strip()
+user = pw = ""
 port, use_ssl = 1883, False
 token = os.environ.get("SUPERVISOR_TOKEN", "")
-if token:
+if host:
+    port = int(opts.get("mqtt_port") or 1883)
+    user = opts.get("mqtt_username") or ""
+    pw = opts.get("mqtt_password") or ""
+elif token:
     try:
         req = urllib.request.Request(
             "http://supervisor/services/mqtt",
@@ -104,7 +107,7 @@ if host:
         c.setdefault("name", "Home Assistant")
         c.setdefault("topic", "homeassistant")
         c.setdefault("description", "MQTT Integration with auto-discovery")
-    print("[ledfx] MQTT auto-config -> %s:%s (user=%s)" % (host, port, user or "<anon>"))
+    print("[ledfx] MQTT broker -> %s:%s" % (host, port))
 else:
     print("[ledfx] no MQTT broker from Supervisor; skipping MQTT auto-config")
 
