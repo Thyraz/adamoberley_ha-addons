@@ -7,6 +7,10 @@ in the app configuration to use an external broker. Leave the host blank
 to keep using the Supervisor's MQTT service. Restart the app to apply changes.
 A local MQTT broker app is now optional.
 
+Room discovery now accepts Home Assistant registry replies up to 16 MiB.
+This fixes startup and **Rescan Rooms** on installations where a registry
+exceeds the previous 4 MiB WebSocket limit.
+
 ## 0.6.3 — 2026-11-28
 
 - **Installs and updates now download a ready-made image** instead of building it on your

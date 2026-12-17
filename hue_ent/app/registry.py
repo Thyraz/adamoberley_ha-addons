@@ -41,6 +41,9 @@ import aiohttp
 LOG = logging.getLogger("hue_ent.registry")
 
 WS_URL = os.environ.get("HA_WS_URL", "ws://supervisor/core/websocket")
+# HA sends each entire registry in one reply. Large installations exceed
+# aiohttp's 4 MiB default, so allow more space while keeping a per-message cap.
+REGISTRY_MAX_MSG_SIZE = 16 * 1024 * 1024
 
 # A Zigbee IEEE address as z2m and the MQTT integration write it: 0x + 16 hex.
 IEEE_RE = re.compile(r"0x[0-9a-fA-F]{16}")
@@ -154,7 +157,9 @@ async def _fetch_registries() -> tuple[list, list, list]:
     if not token:
         raise RuntimeError("no SUPERVISOR_TOKEN/HA_TOKEN for the HA WebSocket API")
 
-    async with aiohttp.ClientSession() as session, session.ws_connect(WS_URL, timeout=15) as ws:
+    async with aiohttp.ClientSession() as session, session.ws_connect(
+        WS_URL, timeout=15, max_msg_size=REGISTRY_MAX_MSG_SIZE,
+    ) as ws:
         msg = await ws.receive_json()  # auth_required
         if msg.get("type") != "auth_required":
             raise RuntimeError(f"unexpected WS greeting: {msg.get('type')}")
