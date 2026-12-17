@@ -43,7 +43,7 @@ bump before it can connect again.
 ## Install
 
 1. **Settings → Apps → App Store → ⋮ (top-right) → Repositories**, add
-   `https://github.com/adamoberley/ha-addons`.
+   `https://github.com/Thyraz/adamoberley_ha-addons`.
 2. Install **LedFX** and **Start** it. (First start builds the image — a few
    minutes.)
 3. Open it from the **LedFX** sidebar panel, or directly at

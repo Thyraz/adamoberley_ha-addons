@@ -125,6 +125,7 @@ def test_app_ships_a_prebuilt_ghcr_image(app):
     """Without `image:` the Supervisor builds on the user's box, and every HA
     backup then carries the whole image (it pushed one past the 5 GB cloud limit)."""
     image = manifest(app).get("image")
-    assert image == f"ghcr.io/adamoberley/{{arch}}-addon-{app}", (
-        f"{app}/config.yaml image should be ghcr.io/adamoberley/{{arch}}-addon-{app}, got {image!r}"
+    owner = "thyraz" if app in {"ledfx", "hue_ent"} else "adamoberley"
+    assert image == f"ghcr.io/{owner}/{{arch}}-addon-{app}", (
+        f"{app}/config.yaml image should be ghcr.io/{owner}/{{arch}}-addon-{app}, got {image!r}"
     )

@@ -1,4 +1,8 @@
-# Adam Oberley's Home Assistant Apps
+# Thyraz's Home Assistant Apps (MQTT test)
+
+This fork of [Adam Oberley's Home Assistant Apps](https://github.com/adamoberley/ha-addons)
+builds LedFX and Hue Entertainment with configurable MQTT brokers. REFRAMED
+Gallery and Local Faces continue to use the original images.
 
 *A small collection of **local-first** Home Assistant apps — each one runs
 natively on Home Assistant OS, does its work on your own box, and keeps your data
@@ -26,10 +30,10 @@ want:
 
 1. **Settings → Apps → App Store → ⋮ (top-right) → Repositories**:
 
-   [![Add repository to your Home Assistant.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2Fadamoberley%2Fha-addons)
+   [![Add repository to your Home Assistant.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FThyraz%2Fadamoberley_ha-addons)
 
-   …or paste `https://github.com/adamoberley/ha-addons`.
-2. They appear in the store under **Adam Oberley's Home Assistant Apps**.
+   …or paste `https://github.com/Thyraz/adamoberley_ha-addons`.
+2. They appear in the store under **Thyraz's Home Assistant Apps (MQTT test)**.
    Install one, **Start** it, and open its sidebar panel.
 
 Each app has its own setup guide (linked per section below). Most need little or
@@ -209,7 +213,8 @@ changelogs and the table above (the consistency tests check all three), then tag
 `<slug>-v<version>` and write the GitHub release from the app's changelog entry.
 
 **Images:** every app ships prebuilt from GHCR (`image:` in its `config.yaml`,
-`ghcr.io/adamoberley/{arch}-addon-<slug>`), so the Supervisor pulls it instead of
+`ghcr.io/thyraz/{arch}-addon-<slug>` for LedFX and Hue Entertainment,
+`ghcr.io/adamoberley/{arch}-addon-<slug>` for the other apps), so the Supervisor pulls it instead of
 building on the user's box, and Home Assistant backups don't carry the image.
 [`images.yaml`](.github/workflows/images.yaml) builds each arch on pull requests
 and, on merge to `main`, publishes `:<version>` for any version not on GHCR yet (a

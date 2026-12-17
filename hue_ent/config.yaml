@@ -8,12 +8,12 @@
 # to the rest. Requires zigbee2mqtt >= 2.1.1 and color-capable Hue bulbs.
 name: Hue Entertainment
 version: "0.7.0"
-image: "ghcr.io/adamoberley/{arch}-addon-hue_ent"
+image: "ghcr.io/thyraz/{arch}-addon-hue_ent"
 slug: hue_ent
 description: >-
   Audio-reactive Hue: stream LedFX effects to Philips Hue Zigbee bulbs on
   zigbee2mqtt at 20-25 fps - no Hue Bridge, no per-bulb command spam.
-url: https://github.com/adamoberley/ha-addons/tree/main/hue_ent
+url: https://github.com/Thyraz/adamoberley_ha-addons/tree/main/hue_ent
 
 arch:
   - aarch64

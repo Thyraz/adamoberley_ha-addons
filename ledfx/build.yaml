@@ -8,5 +8,5 @@ build_from:
 labels:
   org.opencontainers.image.title: "LedFX"
   org.opencontainers.image.description: "Native LedFX for Home Assistant - audio-reactive lighting fed by Music Assistant over Sendspin."
-  org.opencontainers.image.source: "https://github.com/adamoberley/ha-addons"
+  org.opencontainers.image.source: "https://github.com/Thyraz/adamoberley_ha-addons"
   org.opencontainers.image.licenses: "MIT"

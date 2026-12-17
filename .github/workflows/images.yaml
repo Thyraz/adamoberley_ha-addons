@@ -1,4 +1,4 @@
-# Prebuilt app images on GHCR: ghcr.io/adamoberley/{arch}-addon-<slug>:<version>
+# Prebuilt app images on GHCR: ghcr.io/thyraz/{arch}-addon-<slug>:<version>
 #
 # When an app's config.yaml names that `image:`, the Supervisor pulls it
 # instead of building the Dockerfile on the Home Assistant box. Installs and
@@ -68,6 +68,9 @@ jobs:
               if changed is not None and not build_all and app not in changed:
                   continue
               cfg = yaml.safe_load(cfg_path.read_text())
+              # Only publish apps whose manifests pull images from this fork.
+              if not cfg["image"].startswith(f"ghcr.io/{owner}/"):
+                  continue
               slug = cfg["slug"]
               for arch in cfg["arch"]:
                   if arch not in platforms:
