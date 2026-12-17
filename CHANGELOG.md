@@ -1,5 +1,11 @@
 # Changelog
 
+## Hue Entertainment 0.7.1 — 2026-12-17
+
+Room discovery now accepts Home Assistant registry replies up to 16 MiB.
+This fixes startup and **Rescan Rooms** on installations where a registry
+exceeds the previous 4 MiB WebSocket limit.
+
 ## LedFX 1.8.0 — 2026-12-17
 
 Set `mqtt_host`, `mqtt_port` and optional `mqtt_username` and `mqtt_password`

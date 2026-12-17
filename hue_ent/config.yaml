@@ -7,7 +7,7 @@
 # entertainment commands aimed at one "proxy" bulb per zone, which re-broadcasts
 # to the rest. Requires zigbee2mqtt >= 2.1.1 and color-capable Hue bulbs.
 name: Hue Entertainment
-version: "0.7.0"
+version: "0.7.1"
 image: "ghcr.io/thyraz/{arch}-addon-hue_ent"
 slug: hue_ent
 description: >-

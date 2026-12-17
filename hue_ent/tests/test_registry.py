@@ -15,6 +15,8 @@ import sys
 from pathlib import Path
 
 import pytest
+from aiohttp import web
+from aiohttp.test_utils import TestServer
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -232,6 +234,47 @@ async def test_discover_rooms_from_a_fixture(tmp_path, monkeypatch):
     assert [r["name"] for r in result.rooms] == ["Kitchen", "Living Room"]
     assert (result.matched, result.lights, result.areas) == (2, 3, 2)
     assert "2 of 3" in result.summary
+
+
+@pytest.mark.asyncio
+async def test_room_discovery_with_large_registry(monkeypatch):
+    """Reproduce a 5,163,258-byte HA reply over a real WebSocket."""
+    async def websocket(request):
+        ws = web.WebSocketResponse()
+        await ws.prepare(request)
+        await ws.send_json({"type": "auth_required"})
+        await ws.receive_json()
+        await ws.send_json({"type": "auth_ok"})
+        registries = {
+            "config/area_registry/list": AREAS,
+            "config/device_registry/list": [],
+            "config/entity_registry/list": [
+                {"entity_id": "light.living_1", "area_id": "living_room"},
+            ],
+        }
+        for _ in registries:
+            cmd = await ws.receive_json()
+            reply = json.dumps({
+                "id": cmd["id"], "type": "result", "success": True,
+                "result": registries[cmd["type"]],
+            })
+            if cmd["type"] == "config/entity_registry/list":
+                reply = reply.ljust(5_163_258)  # legal JSON whitespace
+            await ws.send_str(reply)
+        return ws
+
+    app = web.Application()
+    app.router.add_get("/websocket", websocket)
+    monkeypatch.delenv("HA_REGISTRY_FIXTURE", raising=False)
+    monkeypatch.setenv("SUPERVISOR_TOKEN", "test-token")
+    async with TestServer(app) as server:
+        ws_url = server.make_url("/websocket").with_scheme("ws")
+        monkeypatch.setattr(registry, "WS_URL", str(ws_url))
+        result = await registry.discover_rooms({"Living 1": light(LIVING_IEEE)}, retries=1)
+
+    assert result.ok, result.error
+    assert result.rooms[0]["name"] == "Living Room"
+    assert result.rooms[0]["lights"] == ["Living 1"]
 
 
 @pytest.mark.asyncio
